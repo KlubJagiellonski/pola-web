@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "pl.pola_app",
+      "sha256_cert_fingerprints": [
+        "D0:D9:AF:4D:3B:54:21:7D:01:3B:8A:EB:2E:26:E5:16:6A:53:45:01:AD:2A:04:CF:40:B8:4D:9C:D2:3D:46:CB"
+      ]
+    }
+  }
+]
