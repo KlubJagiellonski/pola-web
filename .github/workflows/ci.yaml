@@ -99,12 +99,17 @@ jobs:
         env:
           CONTENTFUL_SPACE_ID: ${{secrets.CONTENTFUL_SPACE_ID}}
           CONTENTFUL_ACCESS_TOKEN: ${{secrets.CONTENTFUL_ACCESS_TOKEN}}
+      - name: Verify association files in build output
+        run: |
+          test -s ./public/.well-known/apple-app-site-association
+          test -s ./public/.well-known/assetlinks.json
       - name: 🚀 Upload app as artifact
         uses: actions/upload-artifact@v4
         with:
           name: app
           path: ./public
           if-no-files-found: error
+          include-hidden-files: true
       - name: 🟠 Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         if: |
@@ -134,7 +139,10 @@ jobs:
             ( github.event_name == 'push' && github.ref == 'refs/heads/prod') ||
               github.event_name == 'repository_dispatch'
           )
-        run: aws s3 sync --delete ./public/ "s3://${AWS_S3_BUCKET_PROD}/"
+        run: |
+          AASA_PATH=".well-known/apple-app-site-association"
+          aws s3 sync --delete --exclude "$AASA_PATH" ./public/ "s3://${AWS_S3_BUCKET_PROD}/"
+          aws s3 cp "./public/${AASA_PATH}" "s3://${AWS_S3_BUCKET_PROD}/${AASA_PATH}" --content-type application/json
       - name: 🚀 Upload preview app to AWS S3
         if: |
           github.repository == 'KlubJagiellonski/pola-web' && 
