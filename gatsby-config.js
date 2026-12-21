@@ -4,6 +4,7 @@ require('dotenv').config({
 
 module.exports = {
   pathPrefix: (process.env.PUBLIC_URL && new URL(process.env.PUBLIC_URL).pathname) || null,
+  trailingSlash: 'ignore',
   siteMetadata: {
     title: `Pola Web`,
     description: `Strona aplikacji Pola`,
