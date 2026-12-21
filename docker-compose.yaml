@@ -1,12 +1,14 @@
 services: 
   pola_web-init:
-    image: node:20.10.0-stretch
+    image: node:26-trixie
+    platform: linux/amd64
     working_dir: /app
     volumes: 
      - .:/app
-    command: npm install
+    command: npm ci --legacy-peer-deps
   pola_web:
-    image: node:20.10.0-stretch
+    image: node:26-trixie
+    platform: linux/amd64
     working_dir: /app
     volumes: 
      - .:/app
