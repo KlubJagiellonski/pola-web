@@ -1,4 +1,4 @@
-FROM node:alpine
+FROM node:26-trixie
 WORKDIR /app
 
 # COPY the package.json file, update any deps and install them
