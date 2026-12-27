@@ -107,28 +107,26 @@ const ArticlePage: React.FC<IArticlePage> = (props: any) => {
 
 export default ArticlePage;
 
-export const query = graphql`
-  query LatestPost {
-    allContentfulPosts(sort: { fields: date, order: DESC }, limit: 1) {
-      nodes {
-        title
-        subTitle
-        date
-        category
-        cover {
-          url
-        }
-        html {
-          raw
-          references {
-            ... on ContentfulAsset {
-              contentful_id
-              url
-              title
-            }
+export const query = graphql`query LatestPost {
+  allContentfulPosts(sort: {date: DESC}, limit: 1) {
+    nodes {
+      title
+      subTitle
+      date
+      category
+      cover {
+        url
+      }
+      html {
+        raw
+        references {
+          ... on ContentfulAsset {
+            contentful_id
+            url
+            title
           }
         }
       }
     }
   }
-`;
+}`;

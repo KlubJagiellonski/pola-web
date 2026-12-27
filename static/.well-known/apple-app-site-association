@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9NBWKG2G3X.com.kj.Pola"],
+        "components": [{ "/": "/", "?": { "ean": "?*" } }]
+      }
+    ]
+  }
+}
